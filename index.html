@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>alice — clip uploader</title>
+<meta name="claude:search" content="A plain, formal info page for a small desktop tool that turns long videos into short vertical clips and uploads them to the owner's own TikTok account. It has three sections: what the app does, terms of service and privacy policy, set as black text on white.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#4a5560,#a9b3bd);--line:light-dark(#e3e7eb,#283038);--acc:light-dark(#ffd84a,#6b5a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:24px}
+header{background:var(--acc);padding:48px 16px 36px}
+.w{max-width:760px;margin:0 auto;padding:0 16px}
+header .w{padding:0}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px;font-weight:700}
+header p{margin:0;max-width:60ch}
+nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px}
+nav a{color:inherit;font-weight:700}
+section{padding:36px 0;border-bottom:1px solid var(--line)}
+h2{font-size:28px;line-height:1.1;margin:0 0 14px}
+h3{font-size:17px;margin:22px 0 6px}
+p,li{max-width:68ch}
+.m{color:var(--mut);font-size:14px}
+ol.flow{padding:0;list-style:none;display:grid;gap:8px;margin:16px 0}
+ol.flow li{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+ol.flow b{margin-right:8px}
+footer{padding:28px 0 48px}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>alice</h1>
+<p>A personal desktop tool that turns the owner's long videos into short vertical clips with subtitles and uploads them to the owner's own TikTok account.</p>
+<nav><a href="#about">How it works</a><a href="#terms">Terms of Service</a><a href="#privacy">Privacy Policy</a></nav>
+</div></header>
+
+<main class="w">
+<section id="about">
+<h2>How it works</h2>
+<ol class="flow">
+<li><b>1</b>The owner gives the app a long video they have the rights to.</li>
+<li><b>2</b>The app transcribes speech on the owner's computer and picks the strongest moments.</li>
+<li><b>3</b>It cuts vertical 9:16 clips with a title and word-by-word subtitles.</li>
+<li><b>4</b>The owner signs in with TikTok (Login Kit) and the app uploads clips to their account through the Content Posting API, as drafts or as direct posts.</li>
+</ol>
+<p>TikTok scopes used: <code>user.info.basic</code> to identify the connected account, <code>video.upload</code> to send clips to drafts, <code>video.publish</code> to publish clips directly. The app only posts to the account that authorized it.</p>
+</section>
+
+<section id="terms">
+<h2>Terms of Service</h2>
+<p class="m">Effective December 16, 2026</p>
+<h3>Use of the app</h3>
+<p>The app is a private tool operated by its owner for their own TikTok account. It is not offered as a service to the public.</p>
+<h3>Content</h3>
+<p>You may only process and upload videos that you own or have permission to use. You are responsible for every clip posted to your account and for following TikTok's Community Guidelines and Terms of Service.</p>
+<h3>TikTok connection</h3>
+<p>Connecting a TikTok account lets the app upload videos on your behalf. You can revoke access at any time in TikTok under Settings and privacy → Security → Manage app permissions.</p>
+<h3>No warranty</h3>
+<p>The app is provided as is, without warranties of any kind. The owner is not liable for lost content, failed uploads or actions taken by TikTok on posted content.</p>
+<h3>Changes</h3>
+<p>These terms may be updated; the effective date above will change when they are.</p>
+</section>
+
+<section id="privacy">
+<h2>Privacy Policy</h2>
+<p class="m">Effective December 16, 2026</p>
+<h3>What the app collects</h3>
+<ul>
+<li>TikTok access and refresh tokens and the account's open id, received when you sign in with TikTok.</li>
+<li>Videos you choose to process, their transcripts and the clips made from them.</li>
+</ul>
+<h3>How it is used</h3>
+<p>Tokens are used only to upload clips to the connected TikTok account and to check upload status. Transcripts are used only to choose clip boundaries and write titles and captions.</p>
+<h3>Where it is stored</h3>
+<p>Everything is stored on the owner's own computer. Tokens are kept in a local file readable only by the owner's user account. There is no server and no database operated by the app.</p>
+<h3>Third parties</h3>
+<p>Video files are sent to TikTok when uploaded. Transcript text is sent to Anthropic's Claude API to select highlights. No data is sold or shared with anyone else, and no analytics or advertising trackers are used.</p>
+<h3>Deleting your data</h3>
+<p>Revoke the app in TikTok's app permissions and delete the local token file and output folder; nothing else is kept.</p>
+</section>
+</main>
+<footer class="w m">alice is an independent tool and is not affiliated with or endorsed by TikTok.</footer>
+</body>
+</html>
